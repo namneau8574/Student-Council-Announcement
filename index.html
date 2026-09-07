@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Student Council Announcement</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Anuphan:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="grid-bg"></div>
+    </div>
+
+    <!-- Main -->
+    <main class="container">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div class="brand">
+
+                <div class="logo-box">
+                    <img src="ckk imge.webp" alt="Chak Kham Logo">
+                </div>
+
+                <div class="brand-text">
+                    <span class="small-title">CHAK KHAM STUDENT COUNCIL</span>
+                    <h1>ระบบประกาศข่าวสาร</h1>
+                    <p>Student Council Announcement System</p>
+                </div>
+
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                <span>Telegram Online</span>
+            </div>
+
+        </header>
+
+
+        
+
+
+        <!-- Main Grid -->
+        <section class="main-grid">
+
+            <!-- LEFT -->
+            <div class="panel editor-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="eyebrow">CREATE ANNOUNCEMENT</span>
+                        <h2>สร้างประกาศ</h2>
+                    </div>
+
+                    <div class="telegram-badge">
+                        <span>✈</span>
+                        Telegram
+                    </div>
+                </div>
+
+
+                <form id="announcementForm">
+
+                    <!-- Message -->
+                    <div class="field">
+
+                        <div class="label-row">
+                            <label for="message">
+                                ข้อความประกาศ
+                            </label>
+
+                            <span id="charCount">
+                                0 ตัวอักษร
+                            </span>
+                        </div>
+
+                        <div class="textarea-wrap">
+
+                            <textarea
+                                id="message"
+                                placeholder="พิมพ์ข้อความประกาศที่ต้องการส่ง..."
+                                maxlength="4000"
+                                required
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Options -->
+                    <div class="options">
+
+                        <div class="option active">
+
+                            <div class="option-icon">
+                                📢
+                            </div>
+
+                            <div>
+                                <strong>ส่งทุกระดับชั้น</strong>
+                               
+                            </div>
+
+                            <div class="check">
+                                ✓
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Send -->
+                    <button
+                        type="submit"
+                        class="send-button"
+                        id="sendButton"
+                    >
+
+                        <span class="send-icon">✈</span>
+
+                        <span class="button-text">
+                            ส่งประกาศทุกกลุ่ม
+                        </span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+                    <p class="security-note">
+                        🔒 ระบบจะส่งข้อความไปยังกลุ่มที่ตั้งค่าไว้โดยอัตโนมัติ
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <!-- RIGHT -->
+            <div class="panel preview-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="eyebrow">LIVE PREVIEW</span>
+                        <h2>ตัวอย่างข้อความ</h2>
+                    </div>
+
+                    <div class="preview-live">
+                        LIVE
+                    </div>
+
+                </div>
+
+
+                <!-- Telegram Mockup -->
+                <div class="telegram-window">
+
+                    <div class="telegram-header">
+
+                        <div class="tg-avatar">
+                            SC
+                        </div>
+
+                        <div class="tg-title">
+                            <strong>Student Council</strong>
+                            <span>
+                                กลุ่มประชาสัมพันธ์
+                            </span>
+                        </div>
+
+                        <div class="tg-more">
+                            ⋮
+                        </div>
+
+                    </div>
+
+
+                    <div class="telegram-body">
+
+                        <div class="message-bubble">
+
+                            <div
+                                class="message-title"
+                                id="previewTitle"
+                            >
+                                📢 ประกาศจากประชาสัมพันธ์
+                            </div>
+
+                            <div
+                                class="message-content"
+                                id="previewMessage"
+                            >
+                                ข้อความประกาศของคุณจะแสดงตรงนี้...
+                            </div>
+
+                            <div class="message-time">
+                                <span id="previewTime">
+                                    วันนี้
+                                </span>
+                                <span>✓✓</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Sending Info -->
+                <div class="send-info">
+
+                    <div class="info-icon">
+                        🚀
+                    </div>
+
+                    <div>
+                        <strong>
+                            ส่งพร้อมกันทุกกลุ่ม
+                        </strong>
+
+                        <p>
+                            กดปุ่มเพียงครั้งเดียว
+                            ระบบจะดำเนินการส่งให้อัตโนมัติ
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+
+            <div>
+                <strong>STUDENT COUNCIL</strong>
+                <span> • </span>
+                Chak Kham Khanathon School
+            </div>
+
+            <div>
+                © 2026 Student Council
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- Toast -->
+    <div
+        id="toast"
+        class="toast"
+    >
+
+        <div class="toast-icon" id="toastIcon">
+            ✓
+        </div>
+
+        <div>
+            <strong id="toastTitle">
+                สำเร็จ
+            </strong>
+
+            <p id="toastMessage">
+                ส่งข้อความเรียบร้อย
+            </p>
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
