@@ -16,6 +16,7 @@ const BOT_TOKEN = "8732327586:AAFWiZKxUn98Kn6uNH2ud8Bzo9UvJfbiMnQ";
 const CHAT_IDS = [
 
     "-5464766792",
+    "-5542374688",
     
 
     // เพิ่มต่อไปเรื่อย ๆ
