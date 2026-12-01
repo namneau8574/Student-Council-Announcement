@@ -2,40 +2,24 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Student Council Announcement</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Anuphan:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Noto+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Background -->
-    <div class="background">
-        <div class="glow glow-1"></div>
-        <div class="glow glow-2"></div>
-        <div class="grid-bg"></div>
-    </div>
-
-    <!-- Main -->
     <main class="container">
 
         <!-- Header -->
         <header class="topbar">
-
             <div class="brand">
-
                 <div class="logo-box">
                     <img src="ckk imge.webp" alt="Chak Kham Logo">
                 </div>
@@ -45,24 +29,14 @@
                     <h1>ประกาศจากประชาสัมพันธ์คณะกรรมการสภานักเรียน</h1>
                     <p>Student Council Announcement System</p>
                 </div>
-
             </div>
-
-            <div class="status">
-                <span class="status-dot"></span>
-                <span>Telegram Online</span>
-            </div>
-
         </header>
-
-
-        
 
 
         <!-- Main Grid -->
         <section class="main-grid">
 
-            <!-- LEFT -->
+            <!-- LEFT : ฟอร์ม -->
             <div class="panel editor-panel">
 
                 <div class="panel-header">
@@ -80,158 +54,68 @@
 
                 <form id="announcementForm">
 
-                    <!-- Message -->
+                    <!-- ข้อความ -->
                     <div class="field">
-
                         <div class="label-row">
-                            <label for="message">
-                                ข้อมูลที่จะประชาสัมพันธ์
-                            </label>
-
-                            <span id="charCount">
-                                0 ตัวอักษร
-                            </span>
+                            <label for="message">ข้อมูลที่จะประชาสัมพันธ์</label>
+                            <span id="charCount">0 ตัวอักษร</span>
                         </div>
 
-                        <div class="textarea-wrap">
-
-                            <textarea
-                                id="message"
-                                placeholder="พิมพ์ข้อความประกาศที่ต้องการส่ง..."
-                                maxlength="4000"
-                                required
-                            ></textarea>
-
-                        </div>
-
+                        <textarea
+                            id="message"
+                            placeholder="พิมพ์ข้อความประกาศที่ต้องการส่ง..."
+                            maxlength="4000"
+                            required
+                        ></textarea>
                     </div>
 
 
-                    <!-- Options -->
+                    <!-- แนบรูป -->
+                    <div class="field">
+                        <div class="label-row">
+                            <label for="images">แนบรูปภาพ</label>
+                            <span id="imgCount">0/10 รูป</span>
+                        </div>
+
+                        <label class="dropzone" for="images">+ เลือกรูปภาพ (สูงสุด 10 รูป)</label>
+                        <input type="file" id="images" accept="image/*" multiple hidden>
+                        <div id="thumbs" class="thumbs"></div>
+                    </div>
+
+
+                    <!-- แนบลิงก์ -->
+                    <div class="field">
+                        <div class="label-row">
+                            <label>แนบลิงก์</label>
+                            <button type="button" id="addLink" class="link-add">+ เพิ่มลิงก์</button>
+                        </div>
+                        <div id="linkRows"></div>
+                    </div>
+
+
+                    <!-- ตัวเลือก -->
                     <div class="options">
-
                         <div class="option active">
-
-                            <div class="option-icon">
-                                📢
-                            </div>
-
                             <div>
-                                <strong>ส่งทุกระดับชั้น</strong>
-                               
+                                <strong id="targetText">ส่งทุกกลุ่ม</strong>
                             </div>
-
-                            <div class="check">
-                                ✓
-                            </div>
-
+                            <div class="check">✓</div>
                         </div>
-
                     </div>
 
 
-                    <!-- Send -->
-                    <button
-                        type="submit"
-                        class="send-button"
-                        id="sendButton"
-                    >
-
-                        <span class="send-icon"></span>
-
-                        <span class="button-text">
-                            ส่งประกาศทุกกลุ่ม ꙳✧˖°🩵
-                        </span>
-
-                        <span class="button-arrow">
-                            
-                        </span>
-
+                    <!-- ปุ่มส่ง -->
+                    <button type="submit" class="send-button" id="sendButton">
+                        <span class="button-text">ส่งประกาศ</span>
                     </button>
 
-                    <p class="security-note">
-                        ระบบจะส่งข้อความตโนมัติ
-                    </p>
+                    <p class="security-note">ระบบจะส่งข้อความอัตโนมัติ</p>
 
                 </form>
 
             </div>
-
-
-            <!-- RIGHT -->
-            <div class="panel preview-panel">
-
-                <div class="panel-header">
-
-                    <div>
-                        <span class="eyebrow">LIVE PREVIEW</span>
-                        <h2>ตัวอย่างข้อความ</h2>
-                    </div>
-
-                    <div class="preview-live">
-                        LIVE
-                    </div>
-
-                </div>
-
-
-                <!-- Telegram Mockup -->
-                <div class="telegram-window">
-
-                    <div class="telegram-header">
-
-                        <div class="tg-avatar">
-                            SC
-                        </div>
-
-                        <div class="tg-title">
-                            <strong>Student Council</strong>
-                            <span>
-                                กลุ่มประชาสัมพันธ์
-                            </span>
-                        </div>
-
-                        <div class="tg-more">
-                            ⋮
-                        </div>
-
-                    </div>
-
-
-                    <div class="telegram-body">
-
-                        <div class="message-bubble">
-
-                            <div
-                                class="message-title"
-                                id="previewTitle"
-                            >
-                                📢 ประกาศจากประชาสัมพันธ์
-                            </div>
-
-                            <div
-                                class="message-content"
-                                id="previewMessage"
-                            >
-                                ข้อความประกาศจะแสดงตรงนี้...
-                            </div>
-
-                            <div class="message-time">
-                                <span id="previewTime">
-                                    วันนี้
-                                </span>
-                                <span>✓✓</span>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-
-
+            </section>
+    
         <!-- Footer -->
         <footer>
 
@@ -277,3 +161,4 @@
 
 </body>
 </html>
+</section>
