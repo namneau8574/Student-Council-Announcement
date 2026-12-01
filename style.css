@@ -1,56 +1,51 @@
 /* =========================================================
-   CHAK KHAM STUDENT COUNCIL
-   ANNOUNCEMENT SYSTEM
-   Clean / Premium / Real School System
+   CHAK KHAM STUDENT COUNCIL — ANNOUNCEMENT SYSTEM
+   โทนป้ายประกาศโรงเรียน: ขาว น้ำเงิน เหลือง / เส้นชัด สีทึบ
 ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Kanit:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Noto+Sans+Thai+Looped:wght@400;500;600;700&display=swap');
 
-
-/* =========================================================
-   RESET
-========================================================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+    --navy: #102a4c;
+    --blue: #164f91;
+    --blue-dark: #123f75;
+    --blue-mid: #3778bd;
+    --blue-tint: #f1f7fd;
+    --yellow: #f2c300;
+    --ink: #172b4d;
+    --ink-soft: #4d5d73;
+    --ink-faint: #8b96a7;
+    --line: #d9e0e9;
+    --paper: #ffffff;
+    --red: #c23b3b;
+    --green: #2eaa68;
+    --radius: 18px;
+    --radius-lg: 28px;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+
+/* ---------- RESET ---------- */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
     min-height: 100vh;
-    font-family: "Anuphan", sans-serif;
+    font-family: "Noto Sans Thai Looped", sans-serif;
     color: #14213d;
-    background: #f4f6fa;
+    background: var(--paper);
     overflow-x: hidden;
 }
 
 
-/* =========================================================
-   BACKGROUND
-========================================================= */
+/* ---------- BACKGROUND (ซ่อนของตกแต่งเดิม) ---------- */
 
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-.grid-bg,
-.glow {
-    display: none;
-}
+.background { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.grid-bg, .glow, .status-dot, .option-icon, .button-arrow { display: none; }
 
 
-/* =========================================================
-   CONTAINER
-========================================================= */
+/* ---------- LAYOUT ---------- */
 
 .container {
     width: min(1180px, calc(100% - 40px));
@@ -58,1095 +53,499 @@ body {
     padding: 34px 0 28px;
 }
 
-
-/* =========================================================
-   TOPBAR
-========================================================= */
-
-.topbar {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 25px;
-    margin-bottom: 30px;
-    padding: 4px 0 24px;
-
-    border-bottom: 1px solid #dfe4ec;
-}
-
-.topbar::after {
-    content: "";
-
-    position: absolute;
-    left: 0;
-    bottom: -1px;
-
-    width: 72px;
-    height: 3px;
-
-    background: #f2c300;
-}
-
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 17px;
-}
-
-
-.logo-box {
-    width: 64px;
-    height: 64px;
-
-    padding: 7px;
-
-    display: grid;
-    place-items: center;
-
-    background: #ffffff;
-
-    border: 1px solid #e1e6ee;
-    border-radius: 14px;
-
-    box-shadow:
-        0 6px 18px rgba(16, 42, 76, 0.08);
-}
-
-
-.logo-box img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: contain;
-    border-radius: 8px;
-}
-
-
-.small-title {
-    display: block;
-
-    color: #1b4f91;
-
-    font-family: "Kanit", sans-serif;
-    font-size: 10px;
-    font-weight: 600;
-
-    letter-spacing: 1.7px;
-
-    margin-bottom: 3px;
-}
-
-
-.brand h1 {
-    color: #102a4c;
-
-    font-family: "Kanit", sans-serif;
-    font-size: clamp(26px, 4vw, 36px);
-    font-weight: 600;
-
-    line-height: 1.1;
-}
-
-
-.brand-text p {
-    color: #7c8798;
-
-    font-size: 11px;
-    margin-top: 4px;
-}
-
-
-/* =========================================================
-   STATUS
-========================================================= */
-
-.status {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    padding: 9px 13px;
-
-    color: #4d5d73;
-
-    background: #ffffff;
-
-    border: 1px solid #dfe4ec;
-    border-radius: 8px;
-
-    font-size: 11px;
-    font-weight: 500;
-
-    box-shadow:
-        0 4px 12px rgba(20, 33, 61, 0.04);
-}
-
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-
-    border-radius: 50%;
-
-    background: #27ae60;
-
-    box-shadow:
-        0 0 0 3px rgba(39, 174, 96, 0.12);
-}
-
-
-/* =========================================================
-   MAIN GRID
-========================================================= */
-
 .main-grid {
     display: grid;
-
-    grid-template-columns:
-        minmax(0, 1.08fr)
-        minmax(0, 0.92fr);
-
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     gap: 20px;
 }
 
 
-/* =========================================================
-   PANEL
-========================================================= */
+/* ---------- TOPBAR ---------- */
+
+.topbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 36px;
+    padding: 4px 0 22px;
+    border-bottom: 2px solid #dbe8f7;
+}
+
+.topbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 96px;
+    bottom: -2px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--yellow);
+}
+
+.brand { display: flex; align-items: center; gap: 17px; }
+
+.logo-box {
+    width: 64px;
+    height: 64px;
+    padding: 6px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border: 2px solid #dbe8f7;
+    border-radius: 50%;
+}
+
+.logo-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+
+.small-title {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.brand h1 {
+    color: var(--navy);
+    font-family: "Mali", "Noto Sans Thai Looped", cursive;
+    font-size: clamp(21px, 3.2vw, 28px);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.brand-text p { margin-top: 3px; color: var(--ink-faint); font-size: 12px; }
+
+.status {
+    display: flex;
+    align-items: center;
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* ---------- PANEL ---------- */
 
 .panel {
     padding: 28px;
-
-    background: #ffffff;
-
-    border: 1px solid #e0e5ed;
-    border-radius: 12px;
-
-    box-shadow:
-        0 8px 30px rgba(23, 45, 76, 0.06);
+    background: #fff;
+    border: 2px solid #dbe8f7;
+    border-radius: var(--radius-lg);
 }
-
 
 .panel-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 20px;
-
     margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px dotted #dbe8f7;
 }
-
 
 .eyebrow {
     display: block;
-
-    color: #1b4f91;
-
-    font-family: "Kanit", sans-serif;
-    font-size: 9px;
-    font-weight: 600;
-
-    letter-spacing: 1.8px;
-
     margin-bottom: 3px;
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 500;
 }
-
 
 .panel-header h2 {
-    color: #172b4d;
-
-    font-family: "Kanit", sans-serif;
-    font-size: 24px;
+    color: var(--ink);
+    font-family: "Mali", "Noto Sans Thai Looped", cursive;
+    font-size: 21px;
     font-weight: 600;
 }
-
-
-/* =========================================================
-   TELEGRAM BADGE
-========================================================= */
 
 .telegram-badge {
     display: flex;
     align-items: center;
-    gap: 7px;
-
-    padding: 7px 10px;
-
+    gap: 6px;
+    padding: 6px 10px;
     color: #2676c9;
-
-    background: #f1f7fd;
-
+    background: var(--blue-tint);
     border: 1px solid #dcebf9;
-    border-radius: 7px;
-
-    font-size: 10px;
+    border-radius: 99px;
+    font-size: 12px;
     font-weight: 600;
 }
 
 
-.telegram-badge span {
-    font-size: 13px;
-}
+/* ---------- FORM ---------- */
 
-
-/* =========================================================
-   FORM
-========================================================= */
-
-.field {
-    margin-bottom: 18px;
-}
-
+.field { margin-bottom: 20px; }
 
 .label-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     margin-bottom: 8px;
 }
 
+.field label { color: #33445c; font-size: 13.5px; font-weight: 600; }
+.label-row span { color: var(--ink-faint); font-size: 11px; }
 
-.field label {
-    color: #33445c;
-
-    font-size: 13px;
-    font-weight: 600;
-}
-
-
-.label-row span {
-    color: #98a2b3;
-
-    font-size: 10px;
-}
-
-
-/* =========================================================
-   INPUT / TEXTAREA
-========================================================= */
-
-input,
-textarea {
+input, textarea {
     width: 100%;
-
     outline: none;
-
-    color: #172b4d;
-
+    color: var(--ink);
     background: #fafbfc;
-
-    border: 1px solid #d9e0e9;
-
-    font-family: "Anuphan", sans-serif;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-family: "Noto Sans Thai Looped", sans-serif;
     font-size: 14px;
-
-    transition:
-        border-color .2s ease,
-        box-shadow .2s ease,
-        background .2s ease;
+    transition: border-color .15s ease, background .15s ease;
 }
 
+input::placeholder, textarea::placeholder { color: #a7b0bd; }
 
-input::placeholder,
-textarea::placeholder {
-    color: #a7b0bd;
-}
+input:focus, textarea:focus { background: #fff; border-color: var(--blue-mid); }
 
+input { height: 46px; padding: 0 18px; border-radius: 99px; }
 
-input:focus,
-textarea:focus {
-    background: #ffffff;
-
-    border-color: #3778bd;
-
-    box-shadow:
-        0 0 0 3px rgba(55, 120, 189, 0.09);
-}
+textarea { min-height: 235px; padding: 16px 18px; border-radius: 22px; resize: vertical; line-height: 1.75; }
 
 
-input {
-    height: 50px;
+/* ---------- OPTION ---------- */
 
-    padding: 0 15px;
-
-    border-radius: 8px;
-}
-
-
-textarea {
-    min-height: 235px;
-
-    padding: 15px;
-
-    resize: vertical;
-
-    border-radius: 8px;
-
-    line-height: 1.75;
-}
-
-
-/* =========================================================
-   OPTION
-========================================================= */
-
-.options {
-    margin-bottom: 18px;
-}
-
+.options { margin-bottom: 20px; }
 
 .option {
     display: flex;
     align-items: center;
-
     gap: 12px;
-
     padding: 13px 14px;
-
-    background: #fbfcfe;
-
-    border: 1px solid #e1e6ee;
-    border-radius: 9px;
+    background: var(--blue-tint);
+    border: 2px solid #bcd6f1;
+    border-radius: 22px;
 }
 
-
-.option.active {
-    background: #fffdf2;
-
-    border-color: #ead47a;
-}
-
-
-.option-icon {
-    width: 40px;
-    height: 40px;
-
-    flex-shrink: 0;
-
-    display: grid;
-    place-items: center;
-
-    background: #fff6c9;
-
-    border-radius: 8px;
-
-    font-size: 18px;
-}
-
-
-.option strong {
-    display: block;
-
-    color: #263b59;
-
-    font-size: 13px;
-    font-weight: 600;
-}
-
-
-.option span {
-    display: block;
-
-    color: #8b96a7;
-
-    font-size: 10px;
-
-    margin-top: 2px;
-
-    line-height: 1.5;
-}
-
+.option strong { display: block; color: #263b59; font-size: 13.5px; font-weight: 600; }
 
 .check {
     width: 22px;
     height: 22px;
-
     flex-shrink: 0;
-
     margin-left: auto;
-
     display: grid;
     place-items: center;
-
-    color: #17345d;
-
-    background: #f2c300;
-
+    color: #fff;
+    background: var(--blue);
     border-radius: 50%;
-
     font-size: 12px;
     font-weight: 700;
 }
 
 
-/* =========================================================
-   SEND BUTTON
-========================================================= */
+/* ---------- แนบรูป ---------- */
+
+.dropzone {
+    display: block;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    color: var(--blue);
+    background: var(--blue-tint);
+    border: 2px dashed #8fb8e3;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dropzone:hover { background: #e4effa; }
+
+.thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+.thumb { position: relative; width: 72px; height: 72px; }
+
+.thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid #dbe8f7;
+    border-radius: 16px;
+}
+
+.thumb button {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    cursor: pointer;
+    line-height: 1;
+}
+
+
+/* ---------- แนบลิงก์ ---------- */
+
+.link-add {
+    background: none;
+    border: none;
+    color: var(--blue);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.link-add:hover { text-decoration: underline; }
+
+.link-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr auto;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.link-remove {
+    width: 46px;
+    color: var(--ink-soft);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.link-remove:hover { color: var(--red); border-color: var(--red); }
+
+
+/* ---------- SEND ---------- */
 
 .send-button {
-    position: relative;
-
     width: 100%;
-    height: 56px;
-
+    height: 54px;
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 10px;
-
     border: none;
-    border-radius: 8px;
-
+    border-radius: 99px;
     cursor: pointer;
-
-    color: #ffffff;
-
-    background: #164f91;
-
-    font-family: "Kanit", sans-serif;
+    color: #fff;
+    background: var(--blue);
+    font-family: "Mali", "Noto Sans Thai Looped", cursive;
     font-size: 16px;
     font-weight: 500;
-
-    box-shadow:
-        0 7px 18px rgba(22, 79, 145, 0.18);
-
-    transition:
-        background .2s ease,
-        transform .2s ease,
-        box-shadow .2s ease;
+    transition: background .15s ease;
 }
 
-
-.send-button:hover {
-    background: #123f75;
-
-    transform: translateY(-1px);
-
-    box-shadow:
-        0 10px 24px rgba(22, 79, 145, 0.22);
-}
-
-
-.send-button:active {
-    transform: translateY(0);
-
-    box-shadow:
-        0 4px 10px rgba(22, 79, 145, 0.15);
-}
-
-
-.send-button:disabled {
-    opacity: .6;
-
-    cursor: wait;
-
-    transform: none;
-}
-
-
-.send-icon {
-    font-size: 17px;
-}
-
-
-.button-text {
-    letter-spacing: .1px;
-}
-
-
-.button-arrow {
-    position: absolute;
-    right: 18px;
-
-    font-size: 20px;
-
-    opacity: .7;
-}
-
+.send-button:hover { background: var(--blue-dark); }
+.send-button:disabled { opacity: .6; cursor: wait; }
 
 .security-note {
     margin-top: 10px;
-
-    color: #9aa5b4;
-
+    color: var(--ink-faint);
     text-align: center;
-
-    font-size: 9px;
+    font-size: 11px;
 }
 
 
-/* =========================================================
-   PREVIEW LIVE
-========================================================= */
+/* ---------- PREVIEW ---------- */
 
 .preview-live {
-    padding: 5px 8px;
-
+    padding: 4px 8px;
     color: #2b9b5f;
-
     background: #effaf3;
-
     border: 1px solid #d6efdf;
-    border-radius: 5px;
-
-    font-size: 8px;
+    border-radius: 99px;
+    font-size: 10px;
     font-weight: 700;
-
-    letter-spacing: 1px;
+    letter-spacing: .5px;
 }
-
-
-/* =========================================================
-   TELEGRAM WINDOW
-========================================================= */
 
 .telegram-window {
     overflow: hidden;
-
-    background: #e8eef5;
-
-    border: 1px solid #d8e0e9;
-    border-radius: 10px;
-
-    box-shadow:
-        0 8px 22px rgba(20, 40, 65, 0.08);
+    background: #eef5fc;
+    border: 2px solid #dbe8f7;
+    border-radius: var(--radius-lg);
 }
-
 
 .telegram-header {
     display: flex;
     align-items: center;
-
     gap: 10px;
-
     padding: 12px 13px;
-
-    background: #ffffff;
-
+    background: #fff;
     border-bottom: 1px solid #dce2e9;
 }
-
 
 .tg-avatar {
     width: 38px;
     height: 38px;
-
     display: grid;
     place-items: center;
-
     flex-shrink: 0;
-
-    color: #ffffff;
-
+    color: #fff;
     background: #287bc1;
-
     border-radius: 50%;
-
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
 }
 
-
-.tg-title {
-    flex: 1;
-}
-
-
-.tg-title strong {
-    display: block;
-
-    color: #26384f;
-
-    font-size: 12px;
-    font-weight: 600;
-}
-
-
-.tg-title span {
-    display: block;
-
-    color: #929dac;
-
-    font-size: 8px;
-
-    margin-top: 1px;
-}
-
-
-.tg-more {
-    color: #8793a3;
-
-    font-size: 19px;
-}
-
-
-/* =========================================================
-   TELEGRAM BODY
-========================================================= */
+.tg-title { flex: 1; }
+.tg-title strong { display: block; color: #26384f; font-size: 13px; font-weight: 600; }
+.tg-title span { display: block; margin-top: 1px; color: #929dac; font-size: 10px; }
+.tg-more { color: #8793a3; font-size: 19px; }
 
 .telegram-body {
     min-height: 315px;
-
     padding: 18px;
-
     display: flex;
     align-items: flex-end;
-
-    background:
-        linear-gradient(
-            180deg,
-            #eaf0f6,
-            #e2eaf2
-        );
+    background: #eef5fc;
 }
-
 
 .message-bubble {
     max-width: 94%;
-
     padding: 12px 14px 8px;
-
-    background: #ffffff;
-
-    border-radius: 5px 12px 12px 12px;
-
-    box-shadow:
-        0 3px 9px rgba(30, 50, 70, 0.09);
-
-    animation:
-        messageIn .25s ease;
+    background: #fff;
+    border-radius: 8px 20px 20px 20px;
+    animation: messageIn .2s ease;
 }
-
 
 @keyframes messageIn {
-
-    from {
-        opacity: 0;
-        transform: translateY(5px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(5px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-
-.message-title {
-    color: #165ca0;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    margin-bottom: 6px;
-}
-
+.message-title { margin-bottom: 6px; color: #165ca0; font-size: 13.5px; font-weight: 700; }
 
 .message-content {
     white-space: pre-wrap;
-
-    color: #26384f;
-
-    font-size: 12px;
-
-    line-height: 1.7;
-
     word-break: break-word;
+    color: #26384f;
+    font-size: 12.5px;
+    line-height: 1.7;
 }
-
-
-.message-sender {
-    color: #8190a3;
-
-    font-size: 9px;
-
-    margin-top: 8px;
-}
-
 
 .message-time {
     display: flex;
     justify-content: flex-end;
-
     gap: 4px;
-
-    color: #8b98a8;
-
-    font-size: 8px;
-
     margin-top: 5px;
+    color: #8b98a8;
+    font-size: 10px;
 }
 
-
-/* =========================================================
-   SEND INFO
-========================================================= */
-
-.send-info {
-    display: flex;
-    align-items: center;
-
-    gap: 12px;
-
-    margin-top: 15px;
-    padding: 13px 14px;
-
-    background: #f8fafc;
-
-    border: 1px solid #e2e7ee;
-    border-radius: 8px;
-}
-
-
-.info-icon {
-    width: 37px;
-    height: 37px;
-
-    flex-shrink: 0;
-
+.preview-thumbs {
     display: grid;
-    place-items: center;
-
-    background: #fff7d4;
-
-    border-radius: 8px;
-
-    font-size: 17px;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 4px;
+    margin: 8px 0;
 }
 
-
-.send-info strong {
-    display: block;
-
-    color: #30435f;
-
-    font-size: 12px;
-    font-weight: 600;
+.preview-thumbs img {
+    width: 100%;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 12px;
 }
 
-
-.send-info p {
-    color: #8b96a5;
-
-    font-size: 9px;
-
-    line-height: 1.5;
-
-    margin-top: 2px;
-}
+.preview-links { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; font-size: 12.5px; }
+.preview-links a { color: #2676c9; word-break: break-all; }
 
 
-/* =========================================================
-   FOOTER
-========================================================= */
+/* ---------- FOOTER ---------- */
 
 footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 20px;
-
-    padding: 20px 3px 0;
-
-    color: #8a95a5;
-
-    border-top: 1px solid #dfe4eb;
-
-    margin-top: 25px;
-
-    font-size: 9px;
+    margin-top: 28px;
+    padding: 18px 3px 0;
+    color: var(--ink-faint);
+    border-top: 2px solid #dbe8f7;
+    font-size: 11px;
 }
 
-
-footer strong {
-    color: #53647a;
-
-    letter-spacing: 1px;
-}
+footer strong { color: var(--ink-soft); }
 
 
-/* =========================================================
-   TOAST
-========================================================= */
+/* ---------- TOAST ---------- */
 
 .toast {
     position: fixed;
-
     right: 24px;
     bottom: 24px;
-
+    z-index: 999;
     display: flex;
     align-items: center;
-
     gap: 11px;
-
     min-width: 290px;
-
     padding: 13px 15px;
-
-    background: #ffffff;
-
-    border: 1px solid #dfe5ec;
-    border-radius: 9px;
-
-    box-shadow:
-        0 12px 35px rgba(20, 40, 70, 0.15);
-
+    background: #fff;
+    border: 2px solid #dbe8f7;
+    border-radius: 22px;
     transform: translateY(120px);
-
     opacity: 0;
-
     pointer-events: none;
-
-    transition:
-        .3s ease;
-
-    z-index: 999;
+    transition: .3s ease;
 }
 
-
-.toast.show {
-    transform: translateY(0);
-
-    opacity: 1;
-}
-
+.toast.error { border-color: var(--red); }
+.toast.show { transform: translateY(0); opacity: 1; }
 
 .toast-icon {
-    width: 34px;
-    height: 34px;
-
+    width: 30px;
+    height: 30px;
     display: grid;
     place-items: center;
-
     flex-shrink: 0;
-
-    color: #ffffff;
-
-    background: #2eaa68;
-
+    color: #fff;
+    background: var(--green);
     border-radius: 50%;
-
     font-size: 14px;
     font-weight: 700;
 }
 
-
-.toast.error .toast-icon {
-    background: #dc4c4c;
-}
-
-
-.toast strong {
-    display: block;
-
-    color: #26384f;
-
-    font-size: 12px;
-}
+.toast.error .toast-icon { background: var(--red); }
+.toast strong { display: block; color: #26384f; font-size: 13px; }
+.toast p { margin-top: 2px; color: var(--ink-faint); font-size: 11px; }
 
 
-.toast p {
-    color: #8793a3;
+/* ---------- SCROLLBAR ---------- */
 
-    font-size: 9px;
-
-    margin-top: 2px;
-}
-
-
-/* =========================================================
-   SCROLLBAR
-========================================================= */
-
-::-webkit-scrollbar {
-    width: 7px;
-}
-
-::-webkit-scrollbar-track {
-    background: #eef1f5;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #b9c3d0;
-
-    border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #98a6b7;
-}
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: #eef1f5; }
+::-webkit-scrollbar-thumb { background: #b9c3d0; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #98a6b7; }
 
 
-/* =========================================================
-   RESPONSIVE
-========================================================= */
+/* ---------- RESPONSIVE ---------- */
 
 @media (max-width: 850px) {
-
-    .main-grid {
-        grid-template-columns: 1fr;
-    }
-
+    .main-grid { grid-template-columns: 1fr; }
 }
-
 
 @media (max-width: 620px) {
-
-    .container {
-        width: min(100% - 24px, 520px);
-
-        padding-top: 20px;
-    }
-
-
-    .topbar {
-        align-items: flex-start;
-
-        margin-bottom: 20px;
-    }
-
-
-    .status {
-        display: none;
-    }
-
-
-    .logo-box {
-        width: 52px;
-        height: 52px;
-    }
-
-
-    .brand {
-        gap: 12px;
-    }
-
-
-    .small-title {
-        font-size: 8px;
-        letter-spacing: 1.2px;
-    }
-
-
-    .brand h1 {
-        font-size: 25px;
-    }
-
-
-    .brand-text p {
-        font-size: 9px;
-    }
-
-
-    .panel {
-        padding: 19px;
-
-        border-radius: 10px;
-    }
-
-
-    .panel-header {
-        margin-bottom: 19px;
-    }
-
-
-    .panel-header h2 {
-        font-size: 21px;
-    }
-
-
-    .telegram-badge {
-        padding: 6px 8px;
-    }
-
-
-    textarea {
-        min-height: 210px;
-    }
-
-
-    .telegram-body {
-        min-height: 265px;
-
-        padding: 14px;
-    }
-
-
-    .message-bubble {
-        max-width: 96%;
-    }
-
-
-    .option {
-        align-items: flex-start;
-    }
-
-
-    .option .check {
-        margin-top: 8px;
-    }
-
-
-    footer {
-        flex-direction: column;
-
-        align-items: center;
-
-        text-align: center;
-
-        line-height: 1.6;
-    }
-
-
-    .toast {
-        left: 12px;
-        right: 12px;
-        bottom: 12px;
-
-        min-width: auto;
-    }
-
+    .container { width: min(100% - 24px, 520px); padding-top: 20px; }
+    .topbar { align-items: flex-start; margin-bottom: 28px; }
+    .status { display: none; }
+    .logo-box { width: 52px; height: 52px; }
+    .brand { gap: 12px; }
+    .brand h1 { font-size: 21px; }
+    .panel { padding: 19px; border-radius: 24px; }
+    .panel-header { margin-bottom: 19px; }
+    textarea { min-height: 210px; }
+    .telegram-body { min-height: 265px; padding: 14px; }
+    .message-bubble { max-width: 96%; }
+    .link-row { grid-template-columns: 1fr auto; }
+    .link-row .link-label { grid-column: 1 / -1; }
+    footer { flex-direction: column; text-align: center; line-height: 1.6; }
+    .toast { left: 12px; right: 12px; bottom: 12px; min-width: auto; }
 }
 
-
 @media (max-width: 400px) {
-
-    .container {
-        width: calc(100% - 18px);
-    }
-
-
-    .panel {
-        padding: 15px;
-    }
-
-
-    .brand h1 {
-        font-size: 22px;
-    }
-
-
-    .small-title {
-        font-size: 7px;
-    }
-
-
-    .brand-text p {
-        font-size: 8px;
-    }
-
-
-    .button-arrow {
-        right: 13px;
-    }
-
+    .container { width: calc(100% - 18px); }
+    .panel { padding: 15px; }
+    .brand h1 { font-size: 19px; }
 }
