@@ -2,318 +2,239 @@
    TELEGRAM CONFIG
 ===================================================== */
 
-// ⚠️ ใส่ BOT TOKEN ใหม่ของคุณตรงนี้
 const BOT_TOKEN = "8732327586:AAFWiZKxUn98Kn6uNH2ud8Bzo9UvJfbiMnQ";
 
-
-/* =====================================================
-   TELEGRAM GROUPS
-===================================================== */
-
-// ใส่ Chat ID ของทุกระดับชั้น
-
-
-const CHAT_IDS = [
-
-    "-5464766792",
-    "-5542374688",
-    
-
-    // เพิ่มต่อไปเรื่อย ๆ
-
+const CHAT_GROUPS = [
+    { id: "-1005930708514", name: " Councill Announcement" },
+  
 ];
+
+const MAX_IMAGES = 10;
+const MAX_MB = 10;
 
 
 /* =====================================================
    ELEMENTS
 ===================================================== */
 
-const form =
-    document.getElementById("announcementForm");
+const $ = (id) => document.getElementById(id);
 
-const messageInput =
-    document.getElementById("message");
+const form = $("announcementForm");
+const messageInput = $("message");
+const sendButton = $("sendButton");
+const buttonText = sendButton.querySelector(".button-text");
+const charCount = $("charCount");
+const targetText = $("targetText");
 
-const sendButton =
-    document.getElementById("sendButton");
+const imagesInput = $("images");
+const thumbs = $("thumbs");
+const imgCount = $("imgCount");
+const linkRows = $("linkRows");
 
-const charCount =
-    document.getElementById("charCount");
+const toast = $("toast");
+const toastIcon = $("toastIcon");
+const toastTitle = $("toastTitle");
+const toastMessage = $("toastMessage");
 
-const previewMessage =
-    document.getElementById("previewMessage");
-
-const previewTime =
-    document.getElementById("previewTime");
-
-const totalGroups =
-    document.getElementById("totalGroups");
-
-const toast =
-    document.getElementById("toast");
-
-const toastIcon =
-    document.getElementById("toastIcon");
-
-const toastTitle =
-    document.getElementById("toastTitle");
-
-const toastMessage =
-    document.getElementById("toastMessage");
+let selectedImages = [];
+let isSending = false;
 
 
 /* =====================================================
-   INITIALIZE
+   HELPERS
 ===================================================== */
 
-if (totalGroups) {
-
-    totalGroups.textContent =
-        CHAT_IDS.length;
-
-}
-
-
-/* =====================================================
-   CHARACTER COUNT
-===================================================== */
-
-messageInput.addEventListener(
-    "input",
-    () => {
-
-        const length =
-            messageInput.value.length;
-
-        charCount.textContent =
-            `${length.toLocaleString()} ตัวอักษร`;
-
-    }
-);
-
-
-/* =====================================================
-   LIVE PREVIEW - MESSAGE
-===================================================== */
-
-messageInput.addEventListener(
-    "input",
-    updatePreview
-);
-
-
-function updatePreview() {
-
-    const message =
-        messageInput.value.trim();
-
-    previewMessage.textContent =
-        message ||
-        "ข้อความประกาศของคุณจะแสดงตรงนี้...";
-
-}
-
-
-/* =====================================================
-   CURRENT TIME
-===================================================== */
-
-function updateTime() {
-
-    const now = new Date();
-
-    const time =
-        now.toLocaleTimeString(
-            "th-TH",
-            {
-                hour: "2-digit",
-                minute: "2-digit"
-            }
-        );
-
-    previewTime.textContent =
-        time;
-
-}
-
-updateTime();
-
-setInterval(
-    updateTime,
-    30000
-);
-
-
-/* =====================================================
-   ESCAPE HTML
-===================================================== */
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function escapeHTML(text) {
-
-    return text
+    return String(text)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
-
 }
 
 
 /* =====================================================
-   SEND TO TELEGRAM
+   COUNT
 ===================================================== */
 
-async function sendToTelegram(
-    chatId,
-    message
-) {
+function updateCount() {
+    charCount.textContent = `${messageInput.value.length.toLocaleString()} ตัวอักษร`;
+}
 
-    const url =
-        `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+messageInput.addEventListener("input", updateCount);
 
-    const response =
-        await fetch(
-            url,
-            {
-                method: "POST",
+targetText.textContent = `ส่งทุกกลุ่ม (${CHAT_GROUPS.length} กลุ่ม)`;
 
-                headers: {
-                    "Content-Type":
-                        "application/json"
-                },
 
-                body: JSON.stringify({
+/* =====================================================
+   แนบรูป
+===================================================== */
 
-                    chat_id:
-                        chatId,
+imagesInput.addEventListener("change", () => {
+    for (const f of imagesInput.files) {
+        if (selectedImages.length >= MAX_IMAGES) {
+            showToast("error", "รูปเกินจำนวน", `แนบได้สูงสุด ${MAX_IMAGES} รูป`);
+            break;
+        }
+        if (f.size > MAX_MB * 1024 * 1024) {
+            showToast("error", "ไฟล์ใหญ่เกินไป", `${f.name} เกิน ${MAX_MB} MB`);
+            continue;
+        }
+        selectedImages.push(f);
+    }
+    imagesInput.value = "";
+    renderImages();
+});
 
-                    text:
-                        message,
+let previewUrls = [];
 
-                    parse_mode:
-                        "HTML",
+function renderImages() {
+    previewUrls.forEach((u) => URL.revokeObjectURL(u));
+    previewUrls = selectedImages.map((f) => URL.createObjectURL(f));
 
-                    disable_web_page_preview:
-                        true
+    imgCount.textContent = `${selectedImages.length}/${MAX_IMAGES} รูป`;
 
-                })
-            }
-        );
+    thumbs.innerHTML = previewUrls.map((u, i) => `
+        <div class="thumb">
+            <img src="${u}" alt="">
+            <button type="button" data-remove="${i}" aria-label="ลบรูป">×</button>
+        </div>`).join("");
+}
 
-    const result =
-        await response.json();
+thumbs.addEventListener("click", (e) => {
+    const i = e.target.dataset.remove;
+    if (i === undefined) return;
+    selectedImages.splice(Number(i), 1);
+    renderImages();
+});
+
+
+/* =====================================================
+   แนบลิงก์
+===================================================== */
+
+function addLinkRow() {
+    const row = document.createElement("div");
+    row.className = "link-row";
+    row.innerHTML = `
+        <input type="text" class="link-label" placeholder="ชื่อลิงก์ (เช่น ฟอร์มสมัคร)">
+        <input type="text" class="link-url" placeholder="https://...">
+        <button type="button" class="link-remove" aria-label="ลบ">×</button>`;
+    row.querySelector(".link-remove").addEventListener("click", () => row.remove());
+    linkRows.appendChild(row);
+}
+
+$("addLink").addEventListener("click", addLinkRow);
+
+function normalizeUrl(raw) {
+    let u = raw.trim();
+    if (!u) return null;
+    if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+    try { return new URL(u).href; } catch { return null; }
+}
+
+function getLinks() {
+    return [...linkRows.querySelectorAll(".link-row")]
+        .map((r) => {
+            const url = normalizeUrl(r.querySelector(".link-url").value);
+            const label = r.querySelector(".link-label").value.trim();
+            return url ? { url, label: label || url } : null;
+        })
+        .filter(Boolean);
+}
+
+function linksToHTML(links) {
+    if (!links.length) return "";
+    return "\n\n" + links
+        .map((l) => `🔗 <a href="${escapeHTML(l.url)}">${escapeHTML(l.label)}</a>`)
+        .join("\n");
+}
+
+
+/* =====================================================
+   TELEGRAM API
+===================================================== */
+
+async function telegramRequest(method, body) {
+    const isForm = body instanceof FormData;
+
+    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/${method}`, {
+        method: "POST",
+        headers: isForm ? undefined : { "Content-Type": "application/json" },
+        body: isForm ? body : JSON.stringify(body),
+    });
+
+    const result = await response.json();
 
     if (!result.ok) {
-
-        throw new Error(
-            result.description ||
-            "Telegram API Error"
-        );
-
+        const err = new Error(result.description || "Telegram API Error");
+        err.retryAfter = result.parameters && result.parameters.retry_after;
+        throw err;
     }
-
     return result;
-
 }
 
+function sendText(chatId, text) {
+    return telegramRequest("sendMessage", {
+        chat_id: chatId,
+        text,
+        parse_mode: "HTML",
+        disable_web_page_preview: false,
+    });
+}
 
-/* =====================================================
-   SEND TO ALL GROUPS
-===================================================== */
+function sendImages(chatId, files) {
+    const fd = new FormData();
+    fd.append("chat_id", chatId);
 
-async function sendToAllGroups(
-    message
-) {
+    if (files.length === 1) {
+        fd.append("photo", files[0]);
+        return telegramRequest("sendPhoto", fd);
+    }
 
+    const media = files.map((f, i) => {
+        fd.append(`f${i}`, f);
+        return { type: "photo", media: `attach://f${i}` };
+    });
+    fd.append("media", JSON.stringify(media));
+    return telegramRequest("sendMediaGroup", fd);
+}
+
+// ถ้าโดน Telegram จำกัดความเร็ว (429) ให้รอแล้วลองใหม่ 1 ครั้ง
+async function withRetry(fn) {
+    try {
+        return await fn();
+    } catch (err) {
+        if (err.retryAfter) {
+            await sleep((err.retryAfter + 1) * 1000);
+            return fn();
+        }
+        throw err;
+    }
+}
+
+async function sendToAllGroups(text, files) {
     let success = 0;
-    let failed = 0;
-
     const failedGroups = [];
 
-
-    for (
-        let i = 0;
-        i < CHAT_IDS.length;
-        i++
-    ) {
-
-        const chatId =
-            CHAT_IDS[i];
+    for (let i = 0; i < CHAT_GROUPS.length; i++) {
+        const { id, name } = CHAT_GROUPS[i];
 
         try {
-
-            await sendToTelegram(
-                chatId,
-                message
-            );
-
+            await withRetry(() => sendText(id, text));
+            if (files.length) await withRetry(() => sendImages(id, files));
             success++;
-
-            console.log(
-                `✅ ส่งสำเร็จ ${i + 1}/${CHAT_IDS.length}`
-            );
-
+        } catch (error) {
+            failedGroups.push({ id, name, error: error.message });
         }
 
-        catch (error) {
-
-            failed++;
-
-            failedGroups.push({
-                chatId,
-                error:
-                    error.message
-            });
-
-            console.error(
-                `❌ ส่งไม่สำเร็จ: ${chatId}`,
-                error.message
-            );
-
-        }
-
-
-        /*
-         * เว้นระยะระหว่างแต่ละกลุ่ม
-         * ลดโอกาสโดน Telegram จำกัดการส่ง
-         */
-
-        if (
-            i <
-            CHAT_IDS.length - 1
-        ) {
-
-            await sleep(350);
-
-        }
-
+        if (i < CHAT_GROUPS.length - 1) await sleep(350);
     }
 
-
-    return {
-        success,
-        failed,
-        failedGroups
-    };
-
-}
-
-
-/* =====================================================
-   SLEEP
-===================================================== */
-
-function sleep(ms) {
-
-    return new Promise(
-        resolve =>
-            setTimeout(
-                resolve,
-                ms
-            )
-    );
-
+    return { success, failedGroups };
 }
 
 
@@ -321,208 +242,65 @@ function sleep(ms) {
    FORM SUBMIT
 ===================================================== */
 
-form.addEventListener(
-    "submit",
-    async (event) => {
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-        event.preventDefault();
+    if (isSending) return;
 
-
-        /* -----------------------------
-           CHECK BOT TOKEN
-        ----------------------------- */
-
-        if (
-            !BOT_TOKEN ||
-            BOT_TOKEN.includes(
-                "ใส่_BOT_TOKEN"
-            )
-        ) {
-
-            showToast(
-                "error",
-                "ยังไม่ได้ตั้งค่า Bot Token",
-                "กรุณาใส่ Bot Token ใหม่ใน script.js"
-            );
-
-            return;
-
-        }
-
-
-        /* -----------------------------
-           CHECK GROUP
-        ----------------------------- */
-
-        if (
-            CHAT_IDS.length === 0
-        ) {
-
-            showToast(
-                "error",
-                "ยังไม่มี Chat ID",
-                "กรุณาใส่ Chat ID ของกลุ่มใน script.js"
-            );
-
-            return;
-
-        }
-
-
-        /* -----------------------------
-           GET DATA
-        ----------------------------- */
-
-        const message =
-            messageInput.value.trim();
-
-
-        if (!message) {
-
-            showToast(
-                "error",
-                "ยังไม่มีข้อความ",
-                "กรุณาพิมพ์ข้อความประกาศ"
-            );
-
-            messageInput.focus();
-
-            return;
-
-        }
-
-
-        /* -----------------------------
-           TELEGRAM MESSAGE
-        ----------------------------- */
-
-        const telegramMessage =
-
-`<b>📢 ประกาศจากประชาสัมพันธ์</b>
-
-${escapeHTML(message)}`;
-
-
-        /* -----------------------------
-           BUTTON LOADING
-        ----------------------------- */
-
-        const originalButton =
-            sendButton.innerHTML;
-
-        sendButton.disabled =
-            true;
-
-        sendButton.innerHTML = `
-            <span class="send-icon">
-                ⏳
-            </span>
-
-            <span>
-                กำลังส่ง ${CHAT_IDS.length} กลุ่ม...
-            </span>
-        `;
-
-
-        try {
-
-            /* -------------------------
-               SEND
-            ------------------------- */
-
-            const result =
-                await sendToAllGroups(
-                    telegramMessage
-                );
-
-
-            /* -------------------------
-               RESULT
-            ------------------------- */
-
-            if (
-                result.failed === 0
-            ) {
-
-                showToast(
-                    "success",
-                    "ส่งประกาศสำเร็จ 🎉",
-                    `ส่งครบ ${result.success} กลุ่ม`
-                );
-
-            }
-
-            else {
-
-                showToast(
-                    "error",
-                    "ส่งเสร็จแล้ว",
-                    `สำเร็จ ${result.success} กลุ่ม • ไม่สำเร็จ ${result.failed} กลุ่ม`
-                );
-
-            }
-
-
-            /* -------------------------
-               CLEAR
-            ------------------------- */
-
-            if (
-                result.success > 0
-            ) {
-
-                messageInput.value =
-                    "";
-
-                updatePreview();
-
-                charCount.textContent =
-                    "0 ตัวอักษร";
-
-            }
-
-
-            /* -------------------------
-               LOG FAILED
-            ------------------------- */
-
-            if (
-                result.failedGroups.length > 0
-            ) {
-
-                console.table(
-                    result.failedGroups
-                );
-
-            }
-
-        }
-
-        catch (error) {
-
-            console.error(error);
-
-            showToast(
-                "error",
-                "เกิดข้อผิดพลาด",
-                error.message
-            );
-
-        }
-
-
-        /* -----------------------------
-           RESET BUTTON
-        ----------------------------- */
-
-        sendButton.disabled =
-            false;
-
-        sendButton.innerHTML =
-            originalButton;
-
+    if (!BOT_TOKEN || BOT_TOKEN.includes("ใส่_BOT_TOKEN")) {
+        showToast("error", "ยังไม่ได้ตั้งค่า Bot Token", "กรุณาใส่ Bot Token ใหม่ใน script.js");
+        return;
     }
-);
+
+    if (CHAT_GROUPS.length === 0) {
+        showToast("error", "ยังไม่มี Chat ID", "กรุณาใส่ Chat ID ของกลุ่มใน script.js");
+        return;
+    }
+
+    const message = messageInput.value.trim();
+
+    if (!message) {
+        showToast("error", "ยังไม่มีข้อความ", "กรุณาพิมพ์ข้อความประกาศ");
+        messageInput.focus();
+        return;
+    }
+
+    const telegramMessage =
+        `<b>ประกาศจากประชาสัมพันธ์</b>\n\n${escapeHTML(message)}` + linksToHTML(getLinks());
+
+    isSending = true;
+    sendButton.disabled = true;
+    buttonText.textContent = "กำลังส่ง...";
+
+    try {
+        const { success, failedGroups } = await sendToAllGroups(telegramMessage, selectedImages);
+
+        if (success > 0) {
+            messageInput.value = "";
+            selectedImages = [];
+            linkRows.innerHTML = "";
+            addLinkRow();
+            renderImages();
+            updateCount();
+        }
+
+        if (failedGroups.length === 0) {
+            showToast("success", "สำเร็จ", `ส่งประกาศครบ ${success} กลุ่มแล้ว`);
+        } else {
+            console.table(failedGroups);
+            const names = failedGroups.map((g) => g.name).join(", ");
+            showToast("error", "ส่งไม่สำเร็จบางกลุ่ม",
+                `สำเร็จ ${success} กลุ่ม • ไม่สำเร็จ: ${names} (${failedGroups[0].error})`);
+        }
+    } catch (error) {
+        console.error(error);
+        showToast("error", "เกิดข้อผิดพลาด", error.message);
+    }
+
+    isSending = false;
+    sendButton.disabled = false;
+    buttonText.textContent = "ส่งประกาศ";
+});
 
 
 /* =====================================================
@@ -531,92 +309,32 @@ ${escapeHTML(message)}`;
 
 let toastTimer;
 
+function showToast(type, title, message) {
+    clearTimeout(toastTimer);
 
-function showToast(
-    type,
-    title,
-    message
-) {
+    toast.classList.toggle("error", type === "error");
+    toastIcon.textContent = type === "error" ? "!" : "✓";
+    toastTitle.textContent = title;
+    toastMessage.textContent = message;
 
-    clearTimeout(
-        toastTimer
-    );
+    toast.classList.add("show");
 
-
-    toast.classList.remove(
-        "error"
-    );
-
-
-    if (
-        type === "error"
-    ) {
-
-        toast.classList.add(
-            "error"
-        );
-
-        toastIcon.textContent =
-            "!";
-            
-    }
-
-    else {
-
-        toastIcon.textContent =
-            "✓";
-
-    }
-
-
-    toastTitle.textContent =
-        title;
-
-    toastMessage.textContent =
-        message;
-
-
-    toast.classList.add(
-        "show"
-    );
-
-
-    toastTimer =
-        setTimeout(
-            () => {
-
-                toast.classList.remove(
-                    "show"
-                );
-
-            },
-            5000
-        );
-
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 6000);
 }
 
 
 /* =====================================================
-   ENTER / CTRL + ENTER
+   Ctrl + Enter = ส่ง
 ===================================================== */
 
-messageInput.addEventListener(
-    "keydown",
-    event => {
+messageInput.addEventListener("keydown", (event) => {
+    if (event.ctrlKey && event.key === "Enter") form.requestSubmit();
+});
 
-        /*
-         * Ctrl + Enter
-         * = ส่งประกาศ
-         */
 
-        if (
-            event.ctrlKey &&
-            event.key === "Enter"
-        ) {
+/* =====================================================
+   INIT
+===================================================== */
 
-            form.requestSubmit();
-
-        }
-
-    }
-);
+addLinkRow();
+updateCount();
